@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>SmokeTrack</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SmokeTrack">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f1f5f9" media="(prefers-color-scheme: light)">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230f172a'/%3E%3Ccircle cx='90' cy='90' r='55' fill='none' stroke='%2338bdf8' stroke-width='10'/%3E%3Cpath d='M90 55v35l22 14' fill='none' stroke='%23f8fafc' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22SmokeTrack%22%2C%22short_name%22%3A%22SmokeTrack%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%7D">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --terea: #38bdf8;
+      --terea-text: #082f49;
+      --cig: #f59e0b;
+      --cig-text: #451a03;
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --danger-text: #fca5a5;
+      --danger-border: rgba(239, 68, 68, 0.35);
+      --success: #10b981;
+      --border: #334155;
+      --surface: #0f172a;
+      --btn-sec-bg: #334155;
+      --bar-bg: #334155;
+      --nav-bg: rgba(15, 23, 42, 0.94);
+      --badge-text: #38bdf8;
+      --card-shadow: none;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f1f5f9;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --terea: #0284c7;
+        --terea-text: #ffffff;
+        --cig: #d97706;
+        --cig-text: #ffffff;
+        --danger: #dc2626;
+        --danger-bg: rgba(220, 38, 38, 0.1);
+        --danger-text: #b91c1c;
+        --danger-border: rgba(220, 38, 38, 0.3);
+        --success: #059669;
+        --border: #cbd5e1;
+        --surface: #f8fafc;
+        --btn-sec-bg: #e2e8f0;
+        --bar-bg: #e2e8f0;
+        --nav-bg: rgba(255, 255, 255, 0.94);
+        --badge-text: #0284c7;
+        --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding: env(safe-area-inset-top, 16px) 16px 88px; max-width: 520px; margin: 0 auto; min-height: 100vh; transition: background-color 0.2s ease, color 0.2s ease; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 18px; }
+    header h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { font-size: 0.85rem; color: var(--muted); }
+    .badge { background: var(--card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; color: var(--badge-text); font-weight: 600; box-shadow: var(--card-shadow); }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: var(--card-shadow); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-value { font-size: 1.55rem; font-weight: 700; }
+    .stat-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    button { border: none; border-radius: 16px; padding: 15px 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform 0.08s ease, opacity 0.15s; }
+    button:active { transform: scale(0.97); }
+    .btn-terea { background: var(--terea); color: var(--terea-text); }
+    .btn-cig { background: var(--cig); color: var(--cig-text); }
+    .btn-sec { background: var(--btn-sec-bg); color: var(--text); padding: 10px 14px; font-size: 0.88rem; border-radius: 12px; font-weight: 600; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); padding: 10px 14px; font-size: 0.88rem; border-radius: 12px; }
+
+    .timer-box { text-align: center; padding: 14px; }
+    .timer-val { font-size: 1.9rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 4px; color: var(--success); }
+
+    .bar-wrap { display: flex; align-items: flex-end; justify-content: space-between; height: 120px; gap: 8px; margin-top: 14px; padding-top: 10px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .bar-stack { width: 100%; max-width: 28px; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 6px; overflow: hidden; min-height: 2px; background: var(--bar-bg); }
+    .bar-t { background: var(--terea); width: 100%; }
+    .bar-c { background: var(--cig); width: 100%; }
+    .bar-day { font-size: 0.72rem; color: var(--muted); margin-top: 6px; }
+    .bar-num { font-size: 0.7rem; color: var(--text); margin-bottom: 4px; font-weight: 600; }
+
+    .progress-bg { width: 100%; height: 10px; background: var(--bar-bg); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; background: var(--success); transition: width 0.25s ease; }
+
+    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .list-item:last-child { border-bottom: none; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+    .del-btn { background: transparent; color: var(--muted); padding: 4px 8px; font-size: 0.85rem; border-radius: 8px; }
+
+    .field { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.92rem; }
+    .field input { width: 92px; background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 10px; border-radius: 10px; text-align: right; font-size: 0.95rem; }
+
+    nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--nav-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 8px calc(10px + env(safe-area-inset-bottom, 0px)); max-width: 520px; margin: 0 auto; }
+    nav button { background: transparent; color: var(--muted); padding: 6px 14px; font-size: 0.82rem; font-weight: 600; border-radius: 12px; }
+    nav button.active { color: var(--text); background: var(--card); border: 1px solid var(--border); }
+
+    .view { display: none; }
+    .view.active { display: block; }
+    .legend { display: flex; gap: 14px; font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>SmokeTrack</h1>
+      <div class="subtitle" id="todayDate"></div>
+    </div>
+    <div class="badge" id="goalBadge">0 / 10 oggi</div>
+  </header>
+
+  <!-- OGGI -->
+  <section id="view-home" class="view active">
+    <div class="btn-row">
+      <button class="btn-terea" onclick="addLog('terea')">+1 Terea</button>
+      <button class="btn-cig" onclick="addLog('cig')">+1 Sigaretta</button>
+    </div>
+
+    <div class="card timer-box">
+      <div class="stat-label">Tempo dall'ultima</div>
+      <div class="timer-val" id="timerDisplay">--:--:--</div>
+      <div class="stat-sub" id="lastTypeSub">Nessuna registrazione</div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; font-size:0.85rem;">
+        <span style="color:var(--muted);">Obiettivo giornaliero</span>
+        <span id="progressText" style="font-weight:700;">0%</span>
+      </div>
+      <div class="progress-bg"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0">
+        <div class="stat-label">Oggi</div>
+        <div class="stat-value" id="todayCount">0</div>
+        <div class="stat-sub" id="todaySplit">0 Terea · 0 Sig.</div>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="stat-label">Spesa oggi</div>
+        <div class="stat-value" id="todayCost">€0,00</div>
+        <div class="stat-sub" id="monthCostSub">Mese: €0,00</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span class="stat-label" style="margin:0;">Ultime registrazioni</span>
+        <button class="btn-sec" style="padding:6px 10px; font-size:0.75rem;" onclick="undoLast()">Annulla ultima</button>
+      </div>
+      <div id="recentList"></div>
+    </div>
+  </section>
+
+  <!-- STATISTICHE -->
+  <section id="view-stats" class="view">
+    <div class="card">
+      <div class="stat-label">Ultimi 7 giorni</div>
+      <div class="bar-wrap" id="chart7d"></div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--terea)"></span>Terea</span>
+        <span><span class="dot" style="background:var(--cig)"></span>Sigarette</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0">
+        <div class="stat-label">Totale Mese</div>
+        <div class="stat-value" id="monthCount">0</div>
+        <div class="stat-sub" id="monthAvg">Media: 0/giorno</div>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="stat-label">Spesa Totale</div>
+        <div class="stat-value" id="totalCost">€0,00</div>
+        <div class="stat-sub" id="totalCountSub">0 pezzi totali</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="stat-label">Riepilogo per tipo</div>
+      <div class="list-item">
+        <span><span class="dot" style="background:var(--terea)"></span>Terea</span>
+        <strong id="sumTerea">0 (€0,00)</strong>
+      </div>
+      <div class="list-item">
+        <span><span class="dot" style="background:var(--cig)"></span>Sigarette</span>
+        <strong id="sumCig">0 (€0,00)</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPOSTAZIONI -->
+  <section id="view-settings" class="view">
+    <div class="card">
+      <div class="stat-label" style="margin-bottom:12px;">Prezzi e obiettivo</div>
+      <div class="field">
+        <label>Prezzo pacchetto Terea (20)</label>
+        <input type="number" step="0.10" id="setTereaPack" value="5.50">
+      </div>
+      <div class="field">
+        <label>Prezzo pacchetto Sigarette (20)</label>
+        <input type="number" step="0.10" id="setCigPack" value="5.80">
+      </div>
+      <div class="field">
+        <label>Obiettivo massimo / giorno</label>
+        <input type="number" id="setGoal" value="10">
+      </div>
+      <button class="btn-terea" style="width:100%; padding:12px;" onclick="saveSettings()">Salva impostazioni</button>
+    </div>
+
+    <div class="card">
+      <div class="stat-label" style="margin-bottom:10px;">Dati locali</div>
+      <div style="display:flex; gap:10px;">
+        <button class="btn-sec" style="flex:1;" onclick="exportData()">Esporta JSON</button>
+        <button class="btn-danger" style="flex:1;" onclick="resetAll()">Azzera tutto</button>
+      </div>
+    </div>
+  </section>
+
+  <nav>
+    <button class="active" onclick="switchTab('home', this)">Oggi</button>
+    <button onclick="switchTab('stats', this)">Statistiche</button>
+    <button onclick="switchTab('settings', this)">Impostazioni</button>
+  </nav>
+
+  <script>
+    const KEY_LOGS = 'smoketrack_logs_v1';
+    const KEY_CFG = 'smoketrack_cfg_v1';
+
+    let logs = JSON.parse(localStorage.getItem(KEY_LOGS) || '[]');
+    let cfg = JSON.parse(localStorage.getItem(KEY_CFG) || '{"tereaPack":5.5,"cigPack":5.8,"goal":10}');
+
+    function fmtEur(n) { return '€' + n.toFixed(2).replace('.', ','); }
+    function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+    function persist() { localStorage.setItem(KEY_LOGS, JSON.stringify(logs)); localStorage.setItem(KEY_CFG, JSON.stringify(cfg)); }
+
+    function addLog(type) {
+      logs.push({ id: Date.now(), type, ts: Date.now() });
+      persist();
+      render();
+    }
+
+    function undoLast() {
+      if (!logs.length) return;
+      logs.pop();
+      persist();
+      render();
+    }
+
+    function deleteLog(id) {
+      logs = logs.filter(l => l.id !== id);
+      persist();
+      render();
+    }
+
+    function saveSettings() {
+      cfg.tereaPack = parseFloat(document.getElementById('setTereaPack').value) || 5.5;
+      cfg.cigPack = parseFloat(document.getElementById('setCigPack').value) || 5.8;
+      cfg.goal = Math.max(1, parseInt(document.getElementById('setGoal').value, 10) || 10);
+      persist();
+      render();
+      alert('Impostazioni salvate!');
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify({ cfg, logs }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'smoketrack-backup.json';
+      a.click();
+    }
+
+    function resetAll() {
+      if (!confirm('Vuoi cancellare tutti i dati salvati?')) return;
+      logs = [];
+      persist();
+      render();
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+
+    function unitCost(type) {
+      return type === 'terea' ? cfg.tereaPack / 20 : cfg.cigPack / 20;
+    }
+
+    function updateTimer() {
+      const el = document.getElementById('timerDisplay');
+      const sub = document.getElementById('lastTypeSub');
+      if (!logs.length) { el.textContent = '--:--:--'; sub.textContent = 'Nessuna registrazione'; return; }
+      const last = logs[logs.length - 1];
+      const diff = Math.max(0, Math.floor((Date.now() - last.ts) / 1000));
+      const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+      const s = String(diff % 60).padStart(2, '0');
+      el.textContent = `${h}:${m}:${s}`;
+      sub.textContent = `Ultima: ${last.type === 'terea' ? 'Terea' : 'Sigaretta'} alle ${new Date(last.ts).toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'})}`;
+    }
+
+    function render() {
+      const now = new Date();
+      document.getElementById('todayDate').textContent = now.toLocaleDateString('it-IT', { weekday:'long', day:'numeric', month:'long' });
+
+      const todayLogs = logs.filter(l => sameDay(new Date(l.ts), now));
+      const tToday = todayLogs.filter(l => l.type === 'terea').length;
+      const cToday = todayLogs.filter(l => l.type === 'cig').length;
+      const totToday = tToday + cToday;
+      const costToday = tToday * unitCost('terea') + cToday * unitCost('cig');
+
+      document.getElementById('goalBadge').textContent = `${totToday} / ${cfg.goal} oggi`;
+      document.getElementById('todayCount').textContent = totToday;
+      document.getElementById('todaySplit').textContent = `${tToday} Terea · ${cToday} Sig.`;
+      document.getElementById('todayCost').textContent = fmtEur(costToday);
+
+      const pct = Math.min(100, Math.round((totToday / cfg.goal) * 100));
+      document.getElementById('progressText').textContent = `${pct}%`;
+      const fill = document.getElementById('progressFill');
+      fill.style.width = `${pct}%`;
+      fill.style.background = totToday > cfg.goal ? 'var(--danger)' : (totToday >= cfg.goal * 0.8 ? 'var(--cig)' : 'var(--success)');
+
+      const monthLogs = logs.filter(l => {
+        const d = new Date(l.ts);
+        return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+      });
+      const mCost = monthLogs.reduce((acc, l) => acc + unitCost(l.type), 0);
+      document.getElementById('monthCostSub').textContent = `Mese: ${fmtEur(mCost)}`;
+      document.getElementById('monthCount').textContent = monthLogs.length;
+      document.getElementById('monthAvg').textContent = `Media: ${(monthLogs.length / Math.max(1, now.getDate())).toFixed(1)}/giorno`;
+
+      const totT = logs.filter(l => l.type === 'terea').length;
+      const totC = logs.filter(l => l.type === 'cig').length;
+      const costT = totT * unitCost('terea');
+      const costC = totC * unitCost('cig');
+      document.getElementById('totalCost').textContent = fmtEur(costT + costC);
+      document.getElementById('totalCountSub').textContent = `${totT + totC} pezzi totali`;
+      document.getElementById('sumTerea').textContent = `${totT} (${fmtEur(costT)})`;
+      document.getElementById('sumCig').textContent = `${totC} (${fmtEur(costC)})`;
+
+      const recent = document.getElementById('recentList');
+      recent.innerHTML = logs.slice(-6).reverse().map(l => {
+        const time = new Date(l.ts).toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'});
+        const color = l.type === 'terea' ? 'var(--terea)' : 'var(--cig)';
+        const label = l.type === 'terea' ? 'Terea' : 'Sigaretta';
+        return `<div class="list-item"><span><span class="dot" style="background:${color}"></span>${label} · ${time}</span><button class="del-btn" onclick="deleteLog(${l.id})">✕</button></div>`;
+      }).join('') || '<div class="stat-sub">Ancora nessun dato oggi.</div>';
+
+      const chart = document.getElementById('chart7d');
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(now);
+        d.setDate(now.getDate() - i);
+        const dl = logs.filter(l => sameDay(new Date(l.ts), d));
+        days.push({
+          label: d.toLocaleDateString('it-IT', { weekday:'short' }).slice(0,2),
+          t: dl.filter(x => x.type === 'terea').length,
+          c: dl.filter(x => x.type === 'cig').length
+        });
+      }
+      const maxVal = Math.max(1, ...days.map(x => x.t + x.c));
+      chart.innerHTML = days.map(d => {
+        const total = d.t + d.c;
+        const hT = (d.t / maxVal) * 86;
+        const hC = (d.c / maxVal) * 86;
+        return `<div class="bar-col">
+          <div class="bar-num">${total || ''}</div>
+          <div class="bar-stack">
+            <div class="bar-c" style="height:${hC}px"></div>
+            <div class="bar-t" style="height:${hT}px"></div>
+          </div>
+          <div class="bar-day">${d.label}</div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('setTereaPack').value = cfg.tereaPack;
+      document.getElementById('setCigPack').value = cfg.cigPack;
+      document.getElementById('setGoal').value = cfg.goal;
+      updateTimer();
+    }
+
+    render();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
