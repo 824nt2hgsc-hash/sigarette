@@ -1,0 +1,644 @@
+<!-- ... existing code ... -->
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f1f5f9" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231e293b'/%3E%3C/linearGradient%3E%3ClinearGradient id='ring' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='42' fill='url(%23bg)'/%3E%3Ccircle cx='90' cy='90' r='60' fill='none' stroke='%23334155' stroke-width='10'/%3E%3Cpath d='M90 30a60 60 0 1 1-42.4 102.4' fill='none' stroke='url(%23ring)' stroke-width='10' stroke-linecap='round'/%3E%3Crect x='62' y='92' width='14' height='28' rx='5' fill='%2338bdf8'/%3E%3Crect x='83' y='74' width='14' height='46' rx='5' fill='%23f8fafc'/%3E%3Crect x='104' y='84' width='14' height='36' rx='5' fill='%23f59e0b'/%3E%3Cpath d='M90 48c7 8 11 13 11 18a11 11 0 0 1-22 0c0-5 4-10 11-18z' fill='%23f59e0b' opacity='0.9'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231e293b'/%3E%3C/linearGradient%3E%3ClinearGradient id='ring' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='42' fill='url(%23bg)'/%3E%3Ccircle cx='90' cy='90' r='60' fill='none' stroke='%23334155' stroke-width='10'/%3E%3Cpath d='M90 30a60 60 0 1 1-42.4 102.4' fill='none' stroke='url(%23ring)' stroke-width='10' stroke-linecap='round'/%3E%3Crect x='62' y='92' width='14' height='28' rx='5' fill='%2338bdf8'/%3E%3Crect x='83' y='74' width='14' height='46' rx='5' fill='%23f8fafc'/%3E%3Crect x='104' y='84' width='14' height='36' rx='5' fill='%23f59e0b'/%3E%3Cpath d='M90 48c7 8 11 13 11 18a11 11 0 0 1-22 0c0-5 4-10 11-18z' fill='%23f59e0b' opacity='0.9'/%3E%3C/svg%3E">
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22SmokeTrack%22%2C%22short_name%22%3A%22SmokeTrack%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data:image/svg+xml,%253Csvg%2520xmlns=%2527http://www.w3.org/2000/svg%2527%2520viewBox=%25270%25200%2520180%2520180%2527%253E%253Cdefs%253E%253ClinearGradient%2520id=%2527bg%2527%2520x1=%25270%2527%2520y1=%25270%2527%2520x2=%25271%2527%2520y2=%25271%2527%253E%253Cstop%2520offset=%25270%2525%2527%2520stop-color=%2527%25230f172a%2527/%253E%253Cstop%2520offset=%2527100%2525%2527%2520stop-color=%2527%25231e293b%2527/%253E%253C/linearGradient%253E%253ClinearGradient%2520id=%2527ring%2527%2520x1=%25270%2527%2520y1=%25270%2527%2520x2=%25271%2527%2520y2=%25271%2527%253E%253Cstop%2520offset=%25270%2525%2527%2520stop-color=%2527%252338bdf8%2527/%253E%253Cstop%2520offset=%2527100%2525%2527%2520stop-color=%2527%2523f59e0b%2527/%253E%253C/linearGradient%253E%253C/defs%3E%253Crect%2520width=%2527180%2527%2520height=%2527180%2527%2520rx=%252742%2527%2520fill=%2527url(%2523bg)%2527/%253E%253Ccircle%2520cx=%252790%2527%2520cy=%252790%2527%2520r=%252760%2527%2520fill=%2527none%2527%2520stroke=%2527%2523334155%2527%2520stroke-width=%252710%2527/%253E%253Cpath%2520d=%2527M90%252030a60%252060%25200%25201%25201-42.4%2520102.4%2527%2520fill=%2527none%2527%2520stroke=%2527url(%2523ring)%2527%2520stroke-width=%252710%2527%2520stroke-linecap=%2527round%2527/%253E%253Crect%2520x=%252762%2527%2520y=%252792%2527%2520width=%252714%2527%2520height=%252728%2527%2520rx=%25275%2527%2520fill=%2527%2338bdf8%2527/%253E%253Crect%2520x=%252783%2527%2520y=%252774%2527%2520width=%252714%2527%2520height=%252746%2527%2520rx=%25275%2527%2520fill=%2527%23f8fafc%2527/%253E%253Crect%2520x=%2527104%2527%2520y=%252784%2527%2520width=%252714%2527%2520height=%252736%2527%2520rx=%25275%2527%2520fill=%2527%23f59e0b%2527/%253E%253Cpath%2520d=%2527M90%252048c7%25208%252011%252013%252011%252018a11%252011%25200%25200%25201-22%25200c0-5%25204-10%252011-18z%2527%2520fill=%2527%23f59e0b%2527%2520opacity=%25270.9%2527/%253E%253C/svg%3E%22,%22sizes%22:%22180x180%22,%22type%22:%22image/svg+xml%22,%22purpose%22:%22any%20maskable%22%7D%5D%7D">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --terea: #38bdf8;
+      --terea-text: #082f49;
+      --cig: #f59e0b;
+      --cig-text: #451a03;
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --danger-text: #fca5a5;
+      --danger-border: rgba(239, 68, 68, 0.35);
+      --success: #10b981;
+      --border: #334155;
+      --surface: #0f172a;
+      --btn-sec-bg: #334155;
+      --bar-bg: #334155;
+      --nav-bg: rgba(15, 23, 42, 0.94);
+      --badge-text: #38bdf8;
+      --card-shadow: none;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f1f5f9;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --terea: #0284c7;
+        --terea-text: #ffffff;
+        --cig: #d97706;
+        --cig-text: #ffffff;
+        --danger: #dc2626;
+        --danger-bg: rgba(220, 38, 38, 0.1);
+        --danger-text: #b91c1c;
+        --danger-border: rgba(220, 38, 38, 0.3);
+        --success: #059669;
+        --border: #cbd5e1;
+        --surface: #f8fafc;
+        --btn-sec-bg: #e2e8f0;
+        --bar-bg: #e2e8f0;
+        --nav-bg: rgba(255, 255, 255, 0.94);
+        --badge-text: #0284c7;
+        --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding: env(safe-area-inset-top, 16px) 16px 88px; max-width: 520px; margin: 0 auto; min-height: 100vh; transition: background-color 0.2s ease, color 0.2s ease; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 18px; }
+    header h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { font-size: 0.85rem; color: var(--muted); }
+    .badge { background: var(--card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; color: var(--badge-text); font-weight: 600; box-shadow: var(--card-shadow); }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: var(--card-shadow); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-value { font-size: 1.55rem; font-weight: 700; }
+    .stat-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    button { border: none; border-radius: 16px; padding: 15px 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform 0.08s ease, opacity 0.15s; }
+    button:active { transform: scale(0.97); }
+    .btn-terea { background: var(--terea); color: var(--terea-text); }
+    .btn-cig { background: var(--cig); color: var(--cig-text); }
+    .btn-sec { background: var(--btn-sec-bg); color: var(--text); padding: 10px 14px; font-size: 0.88rem; border-radius: 12px; font-weight: 600; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); padding: 10px 14px; font-size: 0.88rem; border-radius: 12px; }
+
+    .timer-box { text-align: center; padding: 14px; }
+    .timer-val { font-size: 1.9rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 4px; color: var(--success); }
+
+    .bar-wrap { display: flex; align-items: flex-end; justify-content: space-between; height: 120px; gap: 8px; margin-top: 14px; padding-top: 10px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .bar-stack { width: 100%; max-width: 28px; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 6px; overflow: hidden; min-height: 2px; background: var(--bar-bg); }
+    .bar-t { background: var(--terea); width: 100%; }
+    /* Schermata profili / login locale */
+    .profile-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 5px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; cursor: pointer; box-shadow: var(--card-shadow); }
+    .profile-chip:active { transform: scale(0.96); }
+    .profile-screen { position: fixed; inset: 0; background: var(--bg); z-index: 50; display: none; flex-direction: column; justify-content: flex-start; align-items: center; padding: calc(env(safe-area-inset-top, 16px) + 18px) 16px 36px; overflow-y: auto; }
+    .profile-screen.active { display: flex; }
+    .profile-panel { width: 100%; max-width: 520px; }
+    .app-hero { text-align: center; margin-bottom: 20px; }
+    .app-hero-icon { width: 92px; height: 92px; border-radius: 26px; margin: 0 auto 14px; display: block; border: 1px solid var(--border); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25); }
+    .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .profile-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px 14px; text-align: center; cursor: pointer; transition: transform 0.08s ease, border-color 0.15s; box-shadow: var(--card-shadow); position: relative; }
+    .profile-card:active { transform: scale(0.97); }
+    .profile-card:hover { border-color: var(--terea); }
+    .profile-avatar { font-size: 1.9rem; line-height: 1.2; margin-bottom: 6px; }
+    .profile-name { font-size: 1rem; font-weight: 700; color: var(--text); word-break: break-word; }
+    .new-profile-input { width: 100%; background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 14px 16px; border-radius: 12px; font-size: 1rem; margin-bottom: 14px; outline: none; }
+    .new-profile-input:focus { border-color: var(--terea); }
+    .emoji-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+    .emoji-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 0; font-size: 1.35rem; cursor: pointer; line-height: 1; }
+    .emoji-btn.selected { border-color: var(--terea); background: rgba(56, 189, 248, 0.16); }
+    .toast-msg { font-size: 0.84rem; color: var(--danger-text); background: var(--danger-bg); border: 1px solid var(--danger-border); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; display: none; }
+    .toast-msg.ok { color: var(--success); background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); }
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .hidden-app { display: none; }
+  </style>
+</head>
+<body>
+  <!-- SCHERMATA DI SELEZIONE / CREAZIONE PROFILO -->
+  <div id="profileScreen" class="profile-screen active">
+    <div class="profile-panel">
+      <div class="app-hero">
+        <svg class="app-hero-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+          <defs>
+            <linearGradient id="hbg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="100%" stop-color="#1e293b"/>
+            </linearGradient>
+            <linearGradient id="hring" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </linearGradient>
+          </defs>
+          <rect width="180" height="180" rx="42" fill="url(#hbg)"/>
+          <circle cx="90" cy="90" r="60" fill="none" stroke="#334155" stroke-width="10"/>
+          <path d="M90 30a60 60 0 1 1-42.4 102.4" fill="none" stroke="url(#hring)" stroke-width="10" stroke-linecap="round"/>
+          <rect x="62" y="92" width="14" height="28" rx="5" fill="#38bdf8"/>
+          <rect x="83" y="74" width="14" height="46" rx="5" fill="#f8fafc"/>
+          <rect x="104" y="84" width="14" height="36" rx="5" fill="#f59e0b"/>
+          <path d="M90 48c7 8 11 13 11 18a11 11 0 0 1-22 0c0-5 4-10 11-18z" fill="#f59e0b" opacity="0.9"/>
+        </svg>
+        <h1 style="font-size:1.7rem; font-weight:800; letter-spacing:-0.02em;">SmokeTrack</h1>
+        <div class="subtitle" style="margin-top:4px;">Scegli un profilo o creane uno nuovo</div>
+      </div>
+
+      <div id="profileList" class="profile-grid"></div>
+
+      <div class="card">
+        <div class="stat-label" style="margin-bottom:10px;">Nuovo profilo</div>
+        <div id="profileFeedback" class="toast-msg"></div>
+        <input type="text" id="newProfileName" class="new-profile-input" placeholder="Nome utente (es. Marco, Luca)" maxlength="20" onkeydown="if(event.key==='Enter') createProfile()">
+        <div id="emojiPicker" class="emoji-picker"></div>
+        <button type="button" class="btn-terea" style="width:100%; padding:15px;" onclick="createProfile()">Crea ed entra</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="appShell" class="hidden-app">
+  <header>
+    <div>
+      <h1>SmokeTrack</h1>
+      <div class="subtitle" id="todayDate"></div>
+    </div>
+    <div class="header-right">
+      <button type="button" class="profile-chip" onclick="openProfileScreen()" title="Cambia profilo">
+        <span id="activeProfileEmoji">👤</span>
+        <span id="activeProfileName">Profilo</span>
+      </button>
+      <div class="badge" id="goalBadge">0 / 10 oggi</div>
+    </div>
+  </header>
+
+  <!-- OGGI -->
+  <section id="view-home" class="view active">
+    <div class="btn-row">
+      <button type="button" class="btn-terea" onclick="addLog('terea')">+1 Terea</button>
+      <button type="button" class="btn-cig" onclick="addLog('cig')">+1 Sigaretta</button>
+    </div>
+
+    <div class="card timer-box">
+      <div class="stat-label">Tempo dall'ultima</div>
+      <div class="timer-val" id="timerDisplay">--:--:--</div>
+      <div class="stat-sub" id="lastTypeSub">Nessuna registrazione</div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; font-size:0.85rem;">
+        <span style="color:var(--muted);">Obiettivo giornaliero</span>
+        <span id="progressText" style="font-weight:700;">0%</span>
+      </div>
+      <div class="progress-bg"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0">
+        <div class="stat-label">Oggi</div>
+        <div class="stat-value" id="todayCount">0</div>
+        <div class="stat-sub" id="todaySplit">0 Terea · 0 Sig.</div>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="stat-label">Spesa oggi</div>
+        <div class="stat-value" id="todayCost">€0,00</div>
+        <div class="stat-sub" id="monthCostSub">Mese: €0,00</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span class="stat-label" style="margin:0;">Ultime registrazioni</span>
+        <button type="button" class="btn-sec" style="padding:6px 10px; font-size:0.75rem;" onclick="undoLast()">Annulla ultima</button>
+      </div>
+      <div id="recentList"></div>
+    </div>
+  </section>
+
+  <!-- STATISTICHE -->
+  <section id="view-stats" class="view">
+    <div class="card">
+      <div class="stat-label">Ultimi 7 giorni</div>
+      <div class="bar-wrap" id="chart7d"></div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--terea)"></span>Terea</span>
+        <span><span class="dot" style="background:var(--cig)"></span>Sigarette</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0">
+        <div class="stat-label">Totale Mese</div>
+        <div class="stat-value" id="monthCount">0</div>
+        <div class="stat-sub" id="monthAvg">Media: 0/giorno</div>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="stat-label">Spesa Totale</div>
+        <div class="stat-value" id="totalCost">€0,00</div>
+        <div class="stat-sub" id="totalCountSub">0 pezzi totali</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="stat-label">Riepilogo per tipo</div>
+      <div class="list-item">
+        <span><span class="dot" style="background:var(--terea)"></span>Terea</span>
+        <strong id="sumTerea">0 (€0,00)</strong>
+      </div>
+      <div class="list-item">
+        <span><span class="dot" style="background:var(--cig)"></span>Sigarette</span>
+        <strong id="sumCig">0 (€0,00)</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPOSTAZIONI -->
+  <section id="view-settings" class="view">
+    <div class="card">
+      <div class="stat-label" style="margin-bottom:12px;">Prezzi e obiettivo</div>
+      <div class="field">
+        <label>Prezzo pacchetto Terea (20)</label>
+        <input type="number" step="0.10" id="setTereaPack" value="5.50">
+      </div>
+      <div class="field">
+        <label>Prezzo pacchetto Sigarette (20)</label>
+        <input type="number" step="0.10" id="setCigPack" value="5.80">
+      </div>
+      <div class="field">
+        <label>Obiettivo massimo / giorno</label>
+        <input type="number" id="setGoal" value="10">
+      </div>
+      <button type="button" class="btn-terea" style="width:100%; padding:12px;" onclick="saveSettings()">Salva impostazioni</button>
+    </div>
+
+    <div class="card">
+      <div class="stat-label" style="margin-bottom:10px;">Profilo corrente</div>
+      <div id="settingsFeedback" class="toast-msg"></div>
+      <div style="display:flex; gap:10px; margin-bottom:14px;">
+        <button type="button" class="btn-sec" style="flex:1;" onclick="openProfileScreen()">Cambia profilo</button>
+        <button type="button" id="deleteProfileBtn" class="btn-danger" style="flex:1;" onclick="deleteCurrentProfile()">Elimina profilo</button>
+      </div>
+      <div class="stat-label" style="margin-bottom:10px;">Dati locali</div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-sec" style="flex:1;" onclick="exportData()">Esporta JSON</button>
+        <button type="button" id="resetAllBtn" class="btn-danger" style="flex:1;" onclick="resetAll()">Azzera tutto</button>
+      </div>
+    </div>
+  </section>
+
+  <nav>
+    <button type="button" class="active" onclick="switchTab('home', this)">Oggi</button>
+    <button type="button" onclick="switchTab('stats', this)">Statistiche</button>
+    <button type="button" onclick="switchTab('settings', this)">Impostazioni</button>
+  </nav>
+  </div>
+
+  <script>
+    const KEY_PROFILES = 'smoketrack_profiles_v1';
+    const KEY_ACTIVE_PROFILE = 'smoketrack_active_profile_v1';
+    const AVATAR_OPTIONS = ['😎', '🔥', '🚀', '🎧', '🌟', '🐼', '⚡', '🎯'];
+
+    const memoryStorage = {};
+    let pendingDeleteProfile = false;
+    let pendingResetAll = false;
+
+    function storageGet(key) {
+      try { return window.localStorage.getItem(key); }
+      catch (e) { return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null; }
+    }
+
+    function storageSet(key, val) {
+      try { window.localStorage.setItem(key, val); }
+      catch (e) { memoryStorage[key] = val; }
+    }
+
+    function storageRemove(key) {
+      try { window.localStorage.removeItem(key); }
+      catch (e) { delete memoryStorage[key]; }
+    }
+
+    function safeJsonParse(raw, fallback) {
+      if (!raw) return fallback;
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch (e) { return fallback; }
+    }
+
+    let profiles = safeJsonParse(storageGet(KEY_PROFILES), []);
+    if (!Array.isArray(profiles)) profiles = [];
+    let activeProfileId = storageGet(KEY_ACTIVE_PROFILE) || null;
+    let selectedEmoji = AVATAR_OPTIONS[0];
+    let logs = [];
+    let cfg = { tereaPack: 5.5, cigPack: 5.8, goal: 10 };
+
+    function logsKey(id) { return `smoketrack_logs_${id}`; }
+    function cfgKey(id) { return `smoketrack_cfg_${id}`; }
+
+    function showFeedback(elId, msg, isOk = false) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.toggle('ok', Boolean(isOk));
+      el.style.display = 'block';
+    }
+
+    function clearFeedback(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = '';
+      el.classList.remove('ok');
+      el.style.display = 'none';
+    }
+
+    function saveProfiles() { storageSet(KEY_PROFILES, JSON.stringify(profiles)); }
+
+    function loadProfileData(id) {
+      const parsedLogs = safeJsonParse(storageGet(logsKey(id)), []);
+      logs = Array.isArray(parsedLogs) ? parsedLogs : [];
+      const parsedCfg = safeJsonParse(storageGet(cfgKey(id)), null);
+      cfg = {
+        tereaPack: Number(parsedCfg?.tereaPack) || 5.5,
+        cigPack: Number(parsedCfg?.cigPack) || 5.8,
+        goal: Math.max(1, parseInt(parsedCfg?.goal, 10) || 10)
+      };
+    }
+
+    function renderEmojiPicker() {
+      const wrap = document.getElementById('emojiPicker');
+      if (!wrap) return;
+      wrap.innerHTML = AVATAR_OPTIONS.map(em =>
+        `<button type="button" class="emoji-btn ${em === selectedEmoji ? 'selected' : ''}" onclick="selectEmoji('${em}')">${em}</button>`
+      ).join('');
+    }
+
+    function selectEmoji(em) {
+      selectedEmoji = em;
+      renderEmojiPicker();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function renderProfileScreen() {
+      const list = document.getElementById('profileList');
+      if (!list) return;
+      if (!profiles.length) {
+        list.innerHTML = '';
+        list.style.display = 'none';
+      } else {
+        list.style.display = 'grid';
+        list.innerHTML = profiles.map(p =>
+          `<div class="profile-card" onclick="enterProfile('${p.id}')">
+            <div class="profile-avatar">${escapeHtml(p.emoji || '👤')}</div>
+            <div class="profile-name">${escapeHtml(p.name)}</div>
+          </div>`
+        ).join('');
+      }
+      renderEmojiPicker();
+    }
+
+    function createProfile() {
+      try {
+        clearFeedback('profileFeedback');
+        const input = document.getElementById('newProfileName');
+        const name = (input?.value || '').trim();
+        if (!name) {
+          showFeedback('profileFeedback', 'Inserisci un nome per creare il profilo.');
+          input?.focus();
+          return;
+        }
+        const id = 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        profiles.push({ id, name, emoji: selectedEmoji });
+        saveProfiles();
+        input.value = '';
+        enterProfile(id);
+      } catch (err) {
+        showFeedback('profileFeedback', 'Errore durante la creazione del profilo. Riprova.');
+      }
+    }
+
+    function enterProfile(id) {
+      try {
+        const prof = profiles.find(p => p.id === id);
+        if (!prof) return;
+        activeProfileId = id;
+        storageSet(KEY_ACTIVE_PROFILE, id);
+        loadProfileData(id);
+        pendingDeleteProfile = false;
+        pendingResetAll = false;
+        clearFeedback('settingsFeedback');
+
+        document.getElementById('activeProfileEmoji').textContent = prof.emoji || '👤';
+        document.getElementById('activeProfileName').textContent = prof.name;
+        document.getElementById('profileScreen').classList.remove('active');
+        document.getElementById('appShell').classList.remove('hidden-app');
+
+        const homeBtn = document.querySelector('nav button');
+        switchTab('home', homeBtn);
+      } catch (err) {
+        showFeedback('profileFeedback', 'Impossibile aprire il profilo.');
+      }
+    }
+
+    function openProfileScreen() {
+      pendingDeleteProfile = false;
+      pendingResetAll = false;
+      clearFeedback('profileFeedback');
+      document.getElementById('appShell').classList.add('hidden-app');
+      document.getElementById('profileScreen').classList.add('active');
+      renderProfileScreen();
+    }
+
+    function deleteCurrentProfile() {
+      const prof = profiles.find(p => p.id === activeProfileId);
+      const btn = document.getElementById('deleteProfileBtn');
+      if (!prof) return;
+      if (!pendingDeleteProfile) {
+        pendingDeleteProfile = true;
+        if (btn) btn.textContent = 'Conferma elimina';
+        showFeedback('settingsFeedback', `Clicca di nuovo "Conferma elimina" per rimuovere "${prof.name}".`);
+        return;
+      }
+      storageRemove(logsKey(activeProfileId));
+      storageRemove(cfgKey(activeProfileId));
+      profiles = profiles.filter(p => p.id !== activeProfileId);
+      saveProfiles();
+      activeProfileId = null;
+      storageRemove(KEY_ACTIVE_PROFILE);
+      pendingDeleteProfile = false;
+      if (btn) btn.textContent = 'Elimina profilo';
+      openProfileScreen();
+    }
+
+    function fmtEur(n) { return '€' + n.toFixed(2).replace('.', ','); }
+    function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+    function persist() {
+      if (!activeProfileId) return;
+      storageSet(logsKey(activeProfileId), JSON.stringify(logs));
+      storageSet(cfgKey(activeProfileId), JSON.stringify(cfg));
+    }
+
+    function addLog(type) {
+      logs.push({ id: Date.now(), type, ts: Date.now() });
+      persist();
+      render();
+    }
+
+    function undoLast() {
+      if (!logs.length) return;
+      logs.pop();
+      persist();
+      render();
+    }
+
+    function deleteLog(id) {
+      logs = logs.filter(l => l.id !== id);
+      persist();
+      render();
+    }
+
+    function saveSettings() {
+      cfg.tereaPack = parseFloat(document.getElementById('setTereaPack').value) || 5.5;
+      cfg.cigPack = parseFloat(document.getElementById('setCigPack').value) || 5.8;
+      cfg.goal = Math.max(1, parseInt(document.getElementById('setGoal').value, 10) || 10);
+      persist();
+      render();
+      showFeedback('settingsFeedback', 'Impostazioni salvate.', true);
+    }
+
+    function exportData() {
+      const prof = profiles.find(p => p.id === activeProfileId);
+      const safeName = prof ? prof.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : 'profilo';
+      const blob = new Blob([JSON.stringify({ profile: prof, cfg, logs }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `smoketrack-${safeName}.json`;
+      a.click();
+      showFeedback('settingsFeedback', 'Backup JSON esportato.', true);
+    }
+
+    function resetAll() {
+      const btn = document.getElementById('resetAllBtn');
+      if (!pendingResetAll) {
+        pendingResetAll = true;
+        if (btn) btn.textContent = 'Conferma azzera';
+        showFeedback('settingsFeedback', 'Clicca di nuovo "Conferma azzera" per cancellare i dati del profilo.');
+        return;
+      }
+      logs = [];
+      pendingResetAll = false;
+      if (btn) btn.textContent = 'Azzera tutto';
+      persist();
+      render();
+      showFeedback('settingsFeedback', 'Dati azzerati.', true);
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + name);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      render();
+    }
+
+    function unitCost(type) {
+      return type === 'terea' ? cfg.tereaPack / 20 : cfg.cigPack / 20;
+    }
+
+    function updateTimer() {
+      const el = document.getElementById('timerDisplay');
+      const sub = document.getElementById('lastTypeSub');
+      if (!el || !sub) return;
+      if (!logs.length) { el.textContent = '--:--:--'; sub.textContent = 'Nessuna registrazione'; return; }
+      const last = logs[logs.length - 1];
+      const diff = Math.max(0, Math.floor((Date.now() - last.ts) / 1000));
+      const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+      const s = String(diff % 60).padStart(2, '0');
+      el.textContent = `${h}:${m}:${s}`;
+      sub.textContent = `Ultima: ${last.type === 'terea' ? 'Terea' : 'Sigaretta'} alle ${new Date(last.ts).toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'})}`;
+    }
+
+    function render() {
+      if (!activeProfileId) return;
+      const now = new Date();
+      document.getElementById('todayDate').textContent = now.toLocaleDateString('it-IT', { weekday:'long', day:'numeric', month:'long' });
+
+      const todayLogs = logs.filter(l => sameDay(new Date(l.ts), now));
+      const tToday = todayLogs.filter(l => l.type === 'terea').length;
+      const cToday = todayLogs.filter(l => l.type === 'cig').length;
+      const totToday = tToday + cToday;
+      const costToday = tToday * unitCost('terea') + cToday * unitCost('cig');
+
+      document.getElementById('goalBadge').textContent = `${totToday} / ${cfg.goal} oggi`;
+      document.getElementById('todayCount').textContent = totToday;
+      document.getElementById('todaySplit').textContent = `${tToday} Terea · ${cToday} Sig.`;
+      document.getElementById('todayCost').textContent = fmtEur(costToday);
+
+      const pct = Math.min(100, Math.round((totToday / cfg.goal) * 100));
+      document.getElementById('progressText').textContent = `${pct}%`;
+      const fill = document.getElementById('progressFill');
+      fill.style.width = `${pct}%`;
+      fill.style.background = totToday > cfg.goal ? 'var(--danger)' : (totToday >= cfg.goal * 0.8 ? 'var(--cig)' : 'var(--success)');
+
+      const monthLogs = logs.filter(l => {
+        const d = new Date(l.ts);
+        return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+      });
+      const mCost = monthLogs.reduce((acc, l) => acc + unitCost(l.type), 0);
+      document.getElementById('monthCostSub').textContent = `Mese: ${fmtEur(mCost)}`;
+      document.getElementById('monthCount').textContent = monthLogs.length;
+      document.getElementById('monthAvg').textContent = `Media: ${(monthLogs.length / Math.max(1, now.getDate())).toFixed(1)}/giorno`;
+
+      const totT = logs.filter(l => l.type === 'terea').length;
+      const totC = logs.filter(l => l.type === 'cig').length;
+      const costT = totT * unitCost('terea');
+      const costC = totC * unitCost('cig');
+      document.getElementById('totalCost').textContent = fmtEur(costT + costC);
+      document.getElementById('totalCountSub').textContent = `${totT + totC} pezzi totali`;
+      document.getElementById('sumTerea').textContent = `${totT} (${fmtEur(costT)})`;
+      document.getElementById('sumCig').textContent = `${totC} (${fmtEur(costC)})`;
+
+      const recent = document.getElementById('recentList');
+      recent.innerHTML = logs.slice(-6).reverse().map(l => {
+        const time = new Date(l.ts).toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'});
+        const color = l.type === 'terea' ? 'var(--terea)' : 'var(--cig)';
+        const label = l.type === 'terea' ? 'Terea' : 'Sigaretta';
+        return `<div class="list-item"><span><span class="dot" style="background:${color}"></span>${label} · ${time}</span><button type="button" class="del-btn" onclick="deleteLog(${l.id})">✕</button></div>`;
+      }).join('') || '<div class="stat-sub">Ancora nessun dato oggi.</div>';
+
+      const chart = document.getElementById('chart7d');
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(now);
+        d.setDate(now.getDate() - i);
+        const dl = logs.filter(l => sameDay(new Date(l.ts), d));
+        days.push({
+          label: d.toLocaleDateString('it-IT', { weekday:'short' }).slice(0,2),
+          t: dl.filter(x => x.type === 'terea').length,
+          c: dl.filter(x => x.type === 'cig').length
+        });
+      }
+      const maxVal = Math.max(1, ...days.map(x => x.t + x.c));
+      chart.innerHTML = days.map(d => {
+        const total = d.t + d.c;
+        const hT = (d.t / maxVal) * 86;
+        const hC = (d.c / maxVal) * 86;
+        return `<div class="bar-col">
+          <div class="bar-num">${total || ''}</div>
+          <div class="bar-stack">
+            <div class="bar-c" style="height:${hC}px"></div>
+            <div class="bar-t" style="height:${hT}px"></div>
+          </div>
+          <div class="bar-day">${d.label}</div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('setTereaPack').value = cfg.tereaPack;
+      document.getElementById('setCigPack').value = cfg.cigPack;
+      document.getElementById('setGoal').value = cfg.goal;
+      updateTimer();
+    }
+
+    if (activeProfileId && profiles.some(p => p.id === activeProfileId)) {
+      enterProfile(activeProfileId);
+    } else {
+      openProfileScreen();
+    }
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
